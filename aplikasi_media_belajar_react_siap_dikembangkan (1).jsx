@@ -173,12 +173,11 @@ function Markdown({ text }) {
     let h = text
       .replace(
         /^### (.*$)/gim,
-        '<h3 class="text-lg font-semibold mt-4">$1</h3>'
       )
       .replace(/^## (.*$)/gim, '<h2 class="text-xl font-bold mt-6">$1</h2>')
       .replace(
         /^# (.*$)/gim,
-        '<h1 class="text-2xl font-extrabold mt-6">$1</h1>'
+        '<h1 class="text-2xl font-extrabold mt-6">$1</h1>',
       )
       .replace(/\*\*(.*?)\*\*/gim, "<strong>$1</strong>")
       .replace(/\*(.*?)\*/gim, "<em>$1</em>")
@@ -198,9 +197,8 @@ function Quiz({ items = [], onScore }) {
     () =>
       items.reduce(
         (acc, it, idx) => acc + ((answers[idx] ?? -1) === it.answer ? 1 : 0),
-        0
+        0,
       ),
-    [answers, items]
   );
 
   useEffect(() => {
@@ -266,7 +264,7 @@ function Flashcards({ cards = [] }) {
   const [shuffle, setShuffle] = useState(false);
   const ordered = useMemo(
     () => (shuffle ? [...cards].sort(() => Math.random() - 0.5) : cards),
-    [cards, shuffle]
+    [cards, shuffle],
   );
   const item = ordered[index] ?? {};
   const [flip, setFlip] = useState(false);
@@ -415,7 +413,7 @@ export default function LearningMediaApp() {
 
   const terbuka = useMemo(
     () => modules.find((m) => m.id === aktif) ?? null,
-    [aktif, modules]
+    [aktif, modules],
   );
 
   const hasilCari = useMemo(() => {
@@ -434,7 +432,7 @@ export default function LearningMediaApp() {
   const onScore = (correct, total) => {
     const newProgress = Math.max(
       progressVal,
-      Math.round((correct / total) * 100)
+      Math.round((correct / total) * 100),
     );
     setProgres(aktif, newProgress);
   };
